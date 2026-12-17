@@ -468,6 +468,22 @@
         rBody.appendChild(tr);
       });
     }
+
+    const jm = data.jetson_metrics;
+    if (jm) {
+      $("jetson-metrics-wrap").classList.remove("hidden");
+      $("jetson-tbody").innerHTML = `
+        <tr class="best-row">
+          <td>${jm.device} (<code>${jm.arch || "aarch64"}</code>)</td>
+          <td class="mono">${jm.gguf_architecture}</td>
+          <td class="mono">${jm.system_peak_ram_gib} / ${jm.system_total_ram_gib} GiB</td>
+          <td class="mono">${jm.mean_watts} W / ${jm.peak_watts} W</td>
+          <td class="mono">${jm.single_pass_avg_latency_ms} ms (${jm.single_pass_joules_per_frame} J)</td>
+          <td class="mono">${jm.zoom_agent_avg_latency_ms} ms (${jm.zoom_agent_joules_per_frame} J)</td>
+          <td class="mono">${jm.tegrastats_samples}</td>
+        </tr>
+      `;
+    }
   }
 
   /* ==================== EVENT WIRING ==================== */

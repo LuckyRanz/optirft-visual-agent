@@ -1,0 +1,24 @@
+{
+  "device": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super (Orin NX 16GB Module)",
+  "arch": "aarch64",
+  "model": "optirft-qwen2.5-vl-3b",
+  "gguf_architecture": "Qwen2.5-VL-3B Q4_K_M (1.8 GiB) + mmproj FP16 (1.3 GiB)",
+  "frames_evaluated": 6,
+  "single_pass_avg_latency_ms": 7604.6,
+  "zoom_agent_avg_latency_ms": 11132.1,
+  "zoom_trigger_count": 5,
+  "single_pass_joules_per_frame": 132.25,
+  "zoom_agent_joules_per_frame": 193.59,
+  "vlm_server_rss_gib": 1.12,
+  "system_peak_ram_gib": 12.46,
+  "system_total_ram_gib": 15.29,
+  "mean_watts": 17.39,
+  "peak_watts": 18.2,
+  "tegrastats_samples": 547,
+  "sample_highlight": {
+    "sample_id": "test_0014 (opt_te_02 small parked aircraft)",
+    "gt_bbox": [118, 146, 172, 196],
+    "single_pass_bbox": [126.98, 157.67, 185.19, 210.58],
+    "zoom_agent_bbox": [117.33, 145.27, 172.0, 196.54]
+  }
+}
