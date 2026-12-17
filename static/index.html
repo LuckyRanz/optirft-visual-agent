@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OptiRFT-Agent · 航拍与光学遥感视觉强化定位工作台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="reticle-mark" aria-hidden="true"></span>
+      <div>
+        <h1>OptiRFT-Agent</h1>
+        <p class="subtitle">Qwen2.5-VL-3B · 保序 DIoU 视觉 GRPO 与局部放大重看（Thinking with Images）工作台</p>
+      </div>
+    </div>
+
+    <nav class="view-tabs" role="tablist">
+      <button id="tab-inspect" class="tab-btn active" data-view="inspect" type="button">光学重看巡检台</button>
+      <button id="tab-ablation" class="tab-btn" data-view="ablation" type="button">奖励曲线与五组消融</button>
+    </nav>
+
+    <div class="runtime-bar">
+      <span id="engine-pill" class="engine-pill">引擎加载中...</span>
+      <button id="btn-open-config" class="btn btn-outline" type="button">切换推理后端</button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: INTERACTIVE OPTICAL WORKBENCH ==================== -->
+  <main id="view-inspect" class="workspace-grid">
+    <!-- Left Column: Multi-scale Sample Strip & Upload -->
+    <aside class="panel sample-panel">
+      <div class="panel-head">
+        <h2>多尺度遥感样本库</h2>
+        <label class="btn btn-compact" for="file-upload">上传本地图像</label>
+        <input id="file-upload" type="file" accept="image/*" hidden />
+      </div>
+      <div class="scale-filter" id="scale-filter">
+        <button class="chip active" data-scale="all" type="button">全部</button>
+        <button class="chip" data-scale="small" type="button">微小 &lt;2%</button>
+        <button class="chip" data-scale="medium" type="button">中尺度 2–10%</button>
+        <button class="chip" data-scale="large" type="button">大目标 ≥10%</button>
+      </div>
+      <div id="upload-banner" class="upload-banner hidden">
+        <span id="upload-filename">自定义上传图像</span>
+        <button id="btn-clear-upload" class="link-btn" type="button">切回样本库</button>
+      </div>
+      <div id="sample-list" class="sample-list"></div>
+    </aside>
+
+    <!-- Center Column: Query Controls & Precision SVG Optical Viewport -->
+    <section class="panel viewport-panel">
+      <div class="query-bar">
+        <div class="query-input-wrap">
+          <label for="query-input" class="field-label">自然语言指代指令（Referring Expression）</label>
+          <input id="query-input" type="text" placeholder="输入英文或中文目标方位/属性指代描述..." />
+        </div>
+        <button id="btn-run-ground" class="btn btn-primary" type="button">执行视觉定位</button>
+      </div>
+
+      <div class="control-strip">
+        <div class="toggle-group">
+          <label class="check-pill">
+            <input id="chk-enable-zoom" type="checkbox" checked />
+            <span>启用 Stage-2 局部放大重看（面积 &lt; 2.5% 自动触发）</span>
+          </label>
+          <label class="check-pill" id="wrap-jitter">
+            <input id="chk-sim-jitter" type="checkbox" checked />
+            <span>模拟全图 28px 网格小目标粗扫偏移</span>
+          </label>
+        </div>
+
+        <div class="layer-toggles">
+          <span class="layer-caption">图层：</span>
+          <label class="legend-item"><input type="checkbox" id="layer-gt" checked /><i class="swatch gt"></i>真值 GT</label>
+          <label class="legend-item"><input type="checkbox" id="layer-coarse" checked /><i class="swatch coarse"></i>Stage-1 粗扫</label>
+          <label class="legend-item"><input type="checkbox" id="layer-roi" checked /><i class="swatch roi"></i>ROI 裁剪窗</label>
+          <label class="legend-item"><input type="checkbox" id="layer-final" checked /><i class="swatch final"></i>Stage-2 精修</label>
+          <label class="legend-item"><input type="checkbox" id="layer-grid" /><i class="swatch grid"></i>28px 视觉网格</label>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="canvas-stage">
+        <svg id="optical-svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid meet">
+          <image id="svg-bg-image" x="0" y="0" width="800" height="800" href="" />
+          <g id="svg-grid-layer"></g>
+          <g id="svg-boxes-layer"></g>
+        </svg>
+      </div>
+
+      <footer class="viewport-footer">
+        <span id="meta-resolution">原图尺寸: —</span>
+        <span id="meta-smart-resize">Qwen2.5-VL 对齐网格: —</span>
+        <span id="meta-tokens">全图视觉 Token: —</span>
+        <span id="meta-latency">端到端耗时: —</span>
+      </footer>
+    </section>
+
+    <!-- Right Column: Telemetry, 560x560 ROI Loupe & <think> Trace -->
+    <aside class="panel telemetry-panel">
+      <div class="panel-head">
+        <h2>像素级遥测与放大重看</h2>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-label">Stage-1 全图粗扫 IoU</span>
+          <strong id="kpi-coarse-iou" class="kpi-val">—</strong>
+        </div>
+        <div class="kpi-card highlight">
+          <span class="kpi-label">最终定位 IoU</span>
+          <strong id="kpi-final-iou" class="kpi-val">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">重看增益 ΔIoU</span>
+          <strong id="kpi-delta-iou" class="kpi-val">—</strong>
+        </div>
+      </div>
+
+      <div class="coord-table-wrap">
+        <table class="coord-table">
+          <thead>
+            <tr>
+              <th>边界框层级</th>
+              <th>原图像素坐标 [x1, y1, x2, y2]</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="dot gt"></span>真值框 GT</td>
+              <td id="coord-gt" class="mono">—</td>
+            </tr>
+            <tr>
+              <td><span class="dot coarse"></span>Stage-1 粗扫</td>
+              <td id="coord-coarse" class="mono">—</td>
+            </tr>
+            <tr>
+              <td><span class="dot roi"></span>ROI 裁剪窗</td>
+              <td id="coord-roi" class="mono">—</td>
+            </tr>
+            <tr>
+              <td><span class="dot final"></span>最终输出框</td>
+              <td id="coord-final" class="mono">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="loupe-box">
+        <div class="subhead">
+          <span>Stage-2 局部放大重看视窗（560×560 高密度输入）</span>
+          <span id="zoom-badge" class="badge">待执行</span>
+        </div>
+        <div class="loupe-frame" id="loupe-frame">
+          <img id="loupe-img" alt="560x560 ROI Zoom-in Crop" class="hidden" />
+          <div id="loupe-empty" class="loupe-empty">
+            当粗扫框面积占比 &lt; 2.5% 时，自动围绕粗扫中心裁剪上下文窗口并重采样至 560×560（400 个局部视觉 Token，密度提升 &gt;15×）。
+          </div>
+        </div>
+      </div>
+
+      <div class="trace-box">
+        <div class="subhead">
+          <span>两阶段视觉思维链（&lt;think&gt; Spatial Trace）</span>
+        </div>
+        <div id="trace-steps" class="trace-steps"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ==================== VIEW 2: REWARD ANALYSIS & 5-ARM ABLATION ==================== -->
+  <main id="view-ablation" class="ablation-layout hidden">
+    <section class="panel ablation-hero">
+      <div class="panel-head">
+        <div>
+          <h2>为什么原版 Visual-RFT 在航拍微小目标上会出现 GRPO 零梯度死区？</h2>
+          <p class="muted">基于 <code>scripts/rewards_diou.py</code> 实时计算的奖励曲线与 <i>G</i>=4 组内相对优势对比（目标规格：<span id="reward-target-spec">—</span>）</p>
+        </div>
+      </div>
+
+      <div class="reward-grid">
+        <div class="chart-card">
+          <div class="chart-legend">
+            <span><i class="line-swatch vanilla"></i>原版 Visual-RFT 截断奖励（IoU &le; 0.5 置零）</span>
+            <span><i class="line-swatch diou"></i>本文保序 DIoU 连续塑形奖励（非重叠上限 0.20）</span>
+          </div>
+          <svg id="reward-curve-svg" viewBox="0 0 640 270" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div class="group-card">
+          <h3>冷启动 <i>G</i>=4 采样组内优势（Group Advantage）实算</h3>
+          <p class="muted small">当 4 次采样框相对微小目标存在 36px–300px 偏移（IoU 均低于 0.5）时：</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>采样偏移</th>
+                <th>Vanilla 奖励</th>
+                <th>Vanilla 优势 <i>A<sub>i</sub></i></th>
+                <th>保序 DIoU 奖励</th>
+                <th>保序 DIoU 优势 <i>A<sub>i</sub></i></th>
+              </tr>
+            </thead>
+            <tbody id="group-demo-tbody"></tbody>
+          </table>
+          <div class="formula-note">
+            <strong>严格保序不变量（Dominance Invariant）：</strong>任意非重叠预测框（IoU = 0）塑形奖励严格上界为 <code>0.20</code>；任意重叠预测框（IoU &gt; 0）奖励位于 <code>(0.20, 1.00]</code>，从数学上杜绝“贴近但不重叠”刷分（Reward Hacking）。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel ablation-results">
+      <div class="panel-head">
+        <div>
+          <h2>DIOR-RSVG 五组受控消融与训练零梯度死区实测</h2>
+          <p id="gpu-status-banner" class="muted">正在检测 <code>results/optirft-results.zip</code> 实测归档...</p>
+        </div>
+        <button id="btn-refresh-ablation" class="btn btn-outline" type="button">重新读取实测包</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>受控实验组（Controlled Arm）</th>
+              <th>样本数 <i>N</i></th>
+              <th>Acc@0.5 (%)</th>
+              <th>Acc@0.75 (%)</th>
+              <th>Overall mIoU (%)</th>
+              <th>微小 &lt;2% Acc@0.5</th>
+              <th>中尺度 2–10% Acc@0.5</th>
+              <th>大目标 &ge;10% Acc@0.5</th>
+              <th>Zoom 触发率</th>
+            </tr>
+          </thead>
+          <tbody id="ablation-arms-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="training-receipts-wrap" class="receipts-section hidden">
+        <h3>训练期 GRPO 零梯度死区率（All-Zero Advantage Step Rate）与显存实测</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>训练适配器</th>
+              <th>奖励模式</th>
+              <th>训练步数 / Epochs</th>
+              <th>全局零梯度死区率 (%)</th>
+              <th>微小目标零梯度死区率 (%)</th>
+              <th>峰值显存 (GiB)</th>
+              <th>耗时 (s)</th>
+            </tr>
+          </thead>
+          <tbody id="receipts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ENGINE CONFIG MODAL ==================== -->
+  <div id="config-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2>切换多模态视觉推理后端</h2>
+        <button id="btn-close-config" class="link-btn" type="button">关闭</button>
+      </div>
+
+      <div class="preset-row">
+        <button class="btn btn-compact" data-preset="demo" type="button">预设 1：本地高反照率光学检测引擎（免显卡即开即测）</button>
+        <button class="btn btn-compact" data-preset="jetson" type="button">预设 2：16GB Jetson Orin NX（llama-server --mmproj :8080）</button>
+        <button class="btn btn-compact" data-preset="cloud" type="button">预设 3：AutoDL / 云端兼容多模态 API</button>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          <span>运行模式</span>
+          <select id="cfg-mode">
+            <option value="demo">demo — 本地离线高反照率光学定位引擎</option>
+            <option value="openai">openai — OpenAI 兼容多模态接口（Jetson llama.cpp / vLLM）</option>
+          </select>
+        </label>
+        <label>
+          <span>Chat Completions 接口地址</span>
+          <input id="cfg-url" type="text" value="http://127.0.0.1:8080/v1/chat/completions" />
+        </label>
+        <label>
+          <span>模型标识（Model Name）</span>
+          <input id="cfg-model" type="text" value="optirft-qwen2.5-vl-3b" />
+        </label>
+        <label>
+          <span>API Key（本地 Jetson 保持 EMPTY 即可）</span>
+          <input id="cfg-key" type="password" placeholder="EMPTY" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-save-config" class="btn btn-primary" type="button">保存并应用后端</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

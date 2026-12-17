@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+third_party/
+runs/
+optirft_runs/
+optirft_data/
+OptiRFT-AutoDL-Upload.zip
+OptiRFT-Jetson-Bundle.zip
+run_stage_a_upgrade.sh
+results/demo_smoke_eval.json
+*.gguf
+*.tar.gz
+*.safetensors
+*.bin
+*.pt

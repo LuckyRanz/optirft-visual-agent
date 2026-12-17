@@ -1,0 +1,158 @@
+[
+  {
+    "id": "val_0009",
+    "split": "val",
+    "image_id": "opt_va_01",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_va_01.png",
+    "image_sha256": "57d8c257317f0821747a02ddf8e9cea2a233e233a2796e38f0804c532a94a8f8",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "windmill",
+    "category_zh": "风力发电机",
+    "query": "the offshore-style wind turbine in the upper-right quadrant",
+    "bbox_orig": [
+      640.0,
+      130.0,
+      690.0,
+      182.0
+    ],
+    "bbox_qwen25": [
+      605,
+      123,
+      652,
+      172
+    ],
+    "area_ratio": 0.004063,
+    "scale_bucket": "small",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the offshore-style wind turbine in the upper-right quadrant\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the offshore-style wind turbine in the upper-right quadrant\". A small-scale windmill target is located in the upper-right sector (around 83.1% width, 19.5% height).</think><answer>{\"bbox_2d\": [605, 123, 652, 172], \"label\": \"windmill\"}</answer>"
+  },
+  {
+    "id": "val_0010",
+    "split": "val",
+    "image_id": "opt_va_02",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_va_02.png",
+    "image_sha256": "9953c96187f533145979d7281566ee4221f1b68b0e5934044d942b2e335672f6",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "ship",
+    "category_zh": "舰船",
+    "query": "the small patrol ship in the bottom-left harbor approach",
+    "bbox_orig": [
+      150.0,
+      580.0,
+      208.0,
+      626.0
+    ],
+    "bbox_qwen25": [
+      142,
+      548,
+      197,
+      592
+    ],
+    "area_ratio": 0.004169,
+    "scale_bucket": "small",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the small patrol ship in the bottom-left harbor approach\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the small patrol ship in the bottom-left harbor approach\". A small-scale ship target is located in the lower-left sector (around 22.4% width, 75.4% height).</think><answer>{\"bbox_2d\": [142, 548, 197, 592], \"label\": \"ship\"}</answer>"
+  },
+  {
+    "id": "val_0011",
+    "split": "val",
+    "image_id": "opt_va_03",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_va_03.png",
+    "image_sha256": "487ea26433121f1bdc72e1ea13c0ac4d474ecef4fdfdb7b936ceefe2546fc8c1",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "storagetank",
+    "category_zh": "储油罐",
+    "query": "the central cylindrical oil tank array",
+    "bbox_orig": [
+      290.0,
+      280.0,
+      470.0,
+      430.0
+    ],
+    "bbox_qwen25": [
+      274,
+      265,
+      444,
+      406
+    ],
+    "area_ratio": 0.042188,
+    "scale_bucket": "medium",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the central cylindrical oil tank array\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the central cylindrical oil tank array\". A medium-scale storagetank target is located in the middle-center sector (around 47.5% width, 44.4% height).</think><answer>{\"bbox_2d\": [274, 265, 444, 406], \"label\": \"storagetank\"}</answer>"
+  },
+  {
+    "id": "val_0012",
+    "split": "val",
+    "image_id": "opt_va_04",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_va_04.png",
+    "image_sha256": "369bcc56791d9263ec1c67736598e1dc22766b37ae602220365c35515d3a41f5",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "harbor",
+    "category_zh": "港口码头",
+    "query": "the large commercial harbor dockyard",
+    "bbox_orig": [
+      140.0,
+      180.0,
+      510.0,
+      490.0
+    ],
+    "bbox_qwen25": [
+      132,
+      170,
+      482,
+      463
+    ],
+    "area_ratio": 0.179219,
+    "scale_bucket": "large",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the large commercial harbor dockyard\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the large commercial harbor dockyard\". A large-scale harbor target is located in the middle-center sector (around 40.6% width, 41.9% height).</think><answer>{\"bbox_2d\": [132, 170, 482, 463], \"label\": \"harbor\"}</answer>"
+  }
+]

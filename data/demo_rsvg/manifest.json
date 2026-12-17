@@ -1,0 +1,33 @@
+{
+  "source": "built_in_optical_demo",
+  "audit": {
+    "leak_free": true,
+    "sample_counts": {
+      "train": 8,
+      "val": 4,
+      "test": 6
+    },
+    "unique_images": {
+      "train": 8,
+      "val": 4,
+      "test": 6
+    },
+    "scale_distribution": {
+      "train": {
+        "small": 4,
+        "medium": 2,
+        "large": 2
+      },
+      "val": {
+        "small": 2,
+        "medium": 1,
+        "large": 1
+      },
+      "test": {
+        "small": 3,
+        "medium": 2,
+        "large": 1
+      }
+    }
+  }
+}

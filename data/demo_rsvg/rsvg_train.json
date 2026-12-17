@@ -1,0 +1,314 @@
+[
+  {
+    "id": "train_0001",
+    "split": "train",
+    "image_id": "opt_tr_01",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_tr_01.png",
+    "image_sha256": "54d1d86d87fedc5cb9a8c27ecefcff8f90f9b097515c79bd29b1959fa730b68d",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "windmill",
+    "category_zh": "风力发电机",
+    "query": "the isolated white wind turbine in the upper-left green field",
+    "bbox_orig": [
+      92.0,
+      110.0,
+      144.0,
+      162.0
+    ],
+    "bbox_qwen25": [
+      87,
+      104,
+      136,
+      153
+    ],
+    "area_ratio": 0.004225,
+    "scale_bucket": "small",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the isolated white wind turbine in the upper-left green field\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the isolated white wind turbine in the upper-left green field\". A small-scale windmill target is located in the upper-left sector (around 14.8% width, 17.0% height).</think><answer>{\"bbox_2d\": [87, 104, 136, 153], \"label\": \"windmill\"}</answer>"
+  },
+  {
+    "id": "train_0002",
+    "split": "train",
+    "image_id": "opt_tr_02",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_tr_02.png",
+    "image_sha256": "884bccfe72b0ecee796fd8f753f47ac3bf43a546ca727d4555fbc8df34ed1d65",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "airplane",
+    "category_zh": "飞机",
+    "query": "the parked jet aircraft near the bottom-right apron",
+    "bbox_orig": [
+      612.0,
+      590.0,
+      668.0,
+      642.0
+    ],
+    "bbox_qwen25": [
+      578,
+      558,
+      631,
+      607
+    ],
+    "area_ratio": 0.00455,
+    "scale_bucket": "small",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the parked jet aircraft near the bottom-right apron\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the parked jet aircraft near the bottom-right apron\". A small-scale airplane target is located in the lower-right sector (around 80.0% width, 77.0% height).</think><answer>{\"bbox_2d\": [578, 558, 631, 607], \"label\": \"airplane\"}</answer>"
+  },
+  {
+    "id": "train_0003",
+    "split": "train",
+    "image_id": "opt_tr_03",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_tr_03.png",
+    "image_sha256": "f9e2a7a6166027e10331adc58e56da540ef14c8efbdb2d60b829a626be768029",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "ship",
+    "category_zh": "舰船",
+    "query": "the cargo vessel cruising near the center waterway",
+    "bbox_orig": [
+      340.0,
+      290.0,
+      412.0,
+      338.0
+    ],
+    "bbox_qwen25": [
+      321,
+      274,
+      389,
+      319
+    ],
+    "area_ratio": 0.0054,
+    "scale_bucket": "small",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the cargo vessel cruising near the center waterway\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the cargo vessel cruising near the center waterway\". A small-scale ship target is located in the middle-center sector (around 47.0% width, 39.2% height).</think><answer>{\"bbox_2d\": [321, 274, 389, 319], \"label\": \"ship\"}</answer>"
+  },
+  {
+    "id": "train_0004",
+    "split": "train",
+    "image_id": "opt_tr_04",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_tr_04.png",
+    "image_sha256": "b011bd87e1955fd93b282c158d21fed8b72a7f886f48041ecd05063f734f9215",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "storagetank",
+    "category_zh": "储油罐",
+    "query": "the circular industrial storage tank cluster in the lower-left sector",
+    "bbox_orig": [
+      180.0,
+      420.0,
+      330.0,
+      560.0
+    ],
+    "bbox_qwen25": [
+      170,
+      397,
+      312,
+      529
+    ],
+    "area_ratio": 0.032813,
+    "scale_bucket": "medium",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the circular industrial storage tank cluster in the lower-left sector\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the circular industrial storage tank cluster in the lower-left sector\". A medium-scale storagetank target is located in the middle-left sector (around 31.9% width, 61.3% height).</think><answer>{\"bbox_2d\": [170, 397, 312, 529], \"label\": \"storagetank\"}</answer>"
+  },
+  {
+    "id": "train_0005",
+    "split": "train",
+    "image_id": "opt_tr_05",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_tr_05.png",
+    "image_sha256": "be9eea3254bf349754e5980420b367a8059e85f408f566a4e1829dc53e1d3708",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "bridge",
+    "category_zh": "桥梁",
+    "query": "the main highway bridge spanning across the central river",
+    "bbox_orig": [
+      260.0,
+      200.0,
+      520.0,
+      360.0
+    ],
+    "bbox_qwen25": [
+      246,
+      189,
+      491,
+      340
+    ],
+    "area_ratio": 0.065,
+    "scale_bucket": "medium",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the main highway bridge spanning across the central river\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the main highway bridge spanning across the central river\". A medium-scale bridge target is located in the middle-center sector (around 48.8% width, 35.0% height).</think><answer>{\"bbox_2d\": [246, 189, 491, 340], \"label\": \"bridge\"}</answer>"
+  },
+  {
+    "id": "train_0006",
+    "split": "train",
+    "image_id": "opt_tr_06",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_tr_06.png",
+    "image_sha256": "2587aea5279cd66633216e8eedec1dbd3af10a26f8d15da51256e2c67038dcae",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "airport",
+    "category_zh": "机场",
+    "query": "the main airport terminal and runway complex",
+    "bbox_orig": [
+      120.0,
+      140.0,
+      460.0,
+      440.0
+    ],
+    "bbox_qwen25": [
+      113,
+      132,
+      435,
+      416
+    ],
+    "area_ratio": 0.159375,
+    "scale_bucket": "large",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the main airport terminal and runway complex\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the main airport terminal and runway complex\". A large-scale airport target is located in the middle-center sector (around 36.2% width, 36.2% height).</think><answer>{\"bbox_2d\": [113, 132, 435, 416], \"label\": \"airport\"}</answer>"
+  },
+  {
+    "id": "train_0007",
+    "split": "train",
+    "image_id": "opt_tr_07",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_tr_07.png",
+    "image_sha256": "5cf480f6e54c6033539c7d272290bb12655bc1130e00c269493c69f4d12d9ac4",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "vehicle",
+    "category_zh": "车辆",
+    "query": "the service vehicle parked in the upper-right lot",
+    "bbox_orig": [
+      520.0,
+      120.0,
+      564.0,
+      158.0
+    ],
+    "bbox_qwen25": [
+      491,
+      113,
+      533,
+      149
+    ],
+    "area_ratio": 0.002612,
+    "scale_bucket": "small",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the service vehicle parked in the upper-right lot\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the service vehicle parked in the upper-right lot\". A small-scale vehicle target is located in the upper-right sector (around 67.8% width, 17.4% height).</think><answer>{\"bbox_2d\": [491, 113, 533, 149], \"label\": \"vehicle\"}</answer>"
+  },
+  {
+    "id": "train_0008",
+    "split": "train",
+    "image_id": "opt_tr_08",
+    "image_path": "C:/Users/wuqian/.gemini/antigravity/scratch/vlm-optical-agent/data/demo_rsvg/images/opt_tr_08.png",
+    "image_sha256": "dc03ee2b0113664b85fa07349612ec316896ead8e1d3ffc3ecdec3038e62e436",
+    "width": 800,
+    "height": 800,
+    "resized_width": 756,
+    "resized_height": 756,
+    "category": "stadium",
+    "category_zh": "体育场",
+    "query": "the large oval sports stadium in the lower-right area",
+    "bbox_orig": [
+      380.0,
+      420.0,
+      700.0,
+      710.0
+    ],
+    "bbox_qwen25": [
+      359,
+      397,
+      662,
+      671
+    ],
+    "area_ratio": 0.145,
+    "scale_bucket": "large",
+    "prompt_messages": [
+      {
+        "role": "system",
+        "content": "You are an optical remote-sensing visual grounding expert. Given an aerial/satellite image and a referring expression, first analyze the target's spatial context, surrounding landmarks, orientation, and scale inside <think>...</think> tags. Then output the exact 2D bounding box of the referred target inside <answer>...</answer> tags as strict JSON: {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<category>\"}."
+      },
+      {
+        "role": "user",
+        "content": "Locate the target described by: \"the large oval sports stadium in the lower-right area\"\nThink step-by-step inside <think>...</think> about its spatial location and visual cues, then output ONLY JSON inside <answer>{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"...\"}</answer>."
+      }
+    ],
+    "sft_response": "<think>Scanning the 756x756 optical view for \"the large oval sports stadium in the lower-right area\". A large-scale stadium target is located in the lower-right sector (around 67.5% width, 70.6% height).</think><answer>{\"bbox_2d\": [359, 397, 662, 671], \"label\": \"stadium\"}</answer>"
+  }
+]
